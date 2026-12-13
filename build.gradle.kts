@@ -2,7 +2,6 @@ plugins {
     id("java")
     id("application")
     id("distribution")
-    id("org.owasp.dependencycheck") version "13.0.0"
 }
 
 group = "tech.nmhillusion.jParrotDataSelectorApp"
@@ -86,11 +85,6 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
-}
-
-dependencyCheck {
-    failBuildOnCVSS = 8f
-    nvd.apiKey = "4fcade57-8220-41ef-81df-bbd737a596ab"
 }
 
 tasks.jar {
