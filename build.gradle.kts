@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "tech.nmhillusion.jParrotDataSelectorApp"
-version = "2025.3.1"
+version = "2026.1.0"
 
 var appNameL = "jParrotDataSelectorApp"
 var mainClassL = "$group.Main"
@@ -20,32 +20,32 @@ dependencies {
     // https://jitpack.io/#nmhillusion/neon-di
     implementation("com.github.nmhillusion:neon-di:2024.5.5")
     // https://jitpack.io/#nmhillusion/n2mix-java
-    implementation("com.github.nmhillusion:n2mix-java:2025.5.12")
+    implementation("com.github.nmhillusion:n2mix-java:2026.3.1")
     // https://mvnrepository.com/artifact/org.yaml/snakeyaml
-    implementation("org.yaml:snakeyaml:2.5")
+    implementation("org.yaml:snakeyaml:2.7")
 
     //// Mark: DATABASE SESSION FACTORY /////////////////////////
 
     // https://mvnrepository.com/artifact/org.hibernate.orm/hibernate-core
-    implementation("org.hibernate.orm:hibernate-core:7.1.11.Final")
+    implementation("org.hibernate.orm:hibernate-core:6.6.14.Final")
 
     // https://mvnrepository.com/artifact/org.hibernate.orm/hibernate-jcache
-    implementation("org.hibernate.orm:hibernate-jcache:7.1.11.Final")
+    implementation("org.hibernate.orm:hibernate-jcache:6.6.14.Final")
 
     // https://mvnrepository.com/artifact/com.zaxxer/HikariCP
-    implementation("com.zaxxer:HikariCP:7.0.2")
+    implementation("com.zaxxer:HikariCP:7.1.0")
 
     // https://mvnrepository.com/artifact/org.springframework/spring-jdbc
-    implementation("org.springframework:spring-jdbc:6.2.14")
+    implementation("org.springframework:spring-jdbc:6.2.19")
 
     // https://mvnrepository.com/artifact/org.springframework/spring-orm
-    implementation("org.springframework:spring-orm:7.0.9")
+    implementation("org.springframework:spring-orm:6.2.19")
 
     // https://mvnrepository.com/artifact/org.springframework/spring-context
-    implementation("org.springframework:spring-context:7.0.9")
+    implementation("org.springframework:spring-context:6.2.19")
 
     // https://mvnrepository.com/artifact/org.ehcache/ehcache
-    implementation("org.ehcache:ehcache:3.11.1")
+    implementation("org.ehcache:ehcache:3.12.0")
 
     //// Mark: DATABASE DRIVERS ///////////////////
 
@@ -56,30 +56,21 @@ dependencies {
     implementation("com.mysql:mysql-connector-j:9.6.0")
 
     // https://mvnrepository.com/artifact/com.oracle.database.jdbc/ojdbc11
-    implementation("com.oracle.database.jdbc:ojdbc11:23.26.0.0.0")
-
-    constraints {
-        implementation("net.minidev:json-smart:2.5.2") {
-            because("CVE-2024-57699: High-severity Denial of Service vulnerability via stack exhaustion.")
-        }
-        implementation("io.airlift:aircompressor:2.0.3") {
-            because("CVE-2025-67721: High-severity Information Leak vulnerability in Snappy/LZ4 buffers.")
-        }
-    }
+    implementation("com.oracle.database.jdbc:ojdbc11:23.26.4.0.0")
 
     // https://mvnrepository.com/artifact/com.microsoft.sqlserver/mssql-jdbc
-    implementation("com.microsoft.sqlserver:mssql-jdbc:13.2.1.jre11")
+    implementation("com.microsoft.sqlserver:mssql-jdbc:13.6.3.jre11")
 
     // EXCEL EXPORT //////////////////////
     // https://mvnrepository.com/artifact/org.apache.poi/poi
-    implementation("org.apache.poi:poi:5.5.1")
+    implementation("org.apache.poi:poi:6.0.0")
 
     // https://mvnrepository.com/artifact/org.apache.poi/poi-ooxml
-    implementation("org.apache.poi:poi-ooxml:5.5.1")
+    implementation("org.apache.poi:poi-ooxml:6.0.0")
 
     /// Mark: TEST /////////////////////
 
-    testImplementation(platform("org.junit:junit-bom:5.10.0"))
+    testImplementation(platform("org.junit:junit-bom:5.14.5"))
     testImplementation("org.junit.jupiter:junit-jupiter")
 }
 
