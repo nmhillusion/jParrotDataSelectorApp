@@ -113,6 +113,7 @@ java {
 }
 
 val generateVersionProperties = tasks.register("generateVersionProperties") {
+    description = "generate version properties into app-info.yml"
     val propertiesFile = file("src/main/resources/config/app-info.yml")
     val appVersion = version.toString()
     outputs.file(propertiesFile)
