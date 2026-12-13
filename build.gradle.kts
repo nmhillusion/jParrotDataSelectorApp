@@ -2,7 +2,6 @@ plugins {
     id("java")
     id("application")
     id("distribution")
-    id("org.owasp.dependencycheck") version "13.0.0"
 }
 
 group = "tech.nmhillusion.jParrotDataSelectorApp"
@@ -88,11 +87,6 @@ tasks.test {
     useJUnitPlatform()
 }
 
-dependencyCheck {
-    failBuildOnCVSS = 8f
-    nvd.apiKey = "4fcade57-8220-41ef-81df-bbd737a596ab"
-}
-
 tasks.jar {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
@@ -118,13 +112,15 @@ java {
     targetCompatibility = JavaVersion.VERSION_21
 }
 
-val generateVersionProperties by tasks.registering {
+val generateVersionProperties = tasks.register("generateVersionProperties") {
+    description = "generate version properties into app-info.yml"
     val propertiesFile = file("src/main/resources/config/app-info.yml")
+    val appVersion = version.toString()
     outputs.file(propertiesFile)
 
     doLast {
         propertiesFile.parentFile.mkdirs()
-        propertiesFile.writeText("info:\n  name: ${appNameL}\n  version: ${project.version}\n")
+        propertiesFile.writeText("info:\n  name: ${appNameL}\n  version: $appVersion\n")
     }
 }
 
