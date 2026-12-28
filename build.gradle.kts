@@ -36,7 +36,7 @@ dependencies {
     implementation("com.zaxxer:HikariCP:7.1.0")
 
     // https://mvnrepository.com/artifact/org.springframework/spring-jdbc
-    implementation("org.springframework:spring-jdbc:6.2.19")
+    implementation("org.springframework:spring-jdbc:7.1.1")
 
     // https://mvnrepository.com/artifact/org.springframework/spring-orm
     implementation("org.springframework:spring-orm:6.2.19")
